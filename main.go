@@ -1,8 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"log"
+	"os"
 
 	"github.com/tsuyoshi64/tsu-aggregator/internal/config"
 )
@@ -10,19 +10,26 @@ import (
 func main() {
 	cfg, err := config.Read()
 	if err != nil {
-		log.Fatalf("Error handling initial config: %v", err)
+		log.Fatalf("error handling initial config: %v", err)
 	}
 
-	err = cfg.SetUser("tsuyoshi64")
+	cfgState := &state{cfg: &cfg}
+
+	var cmds commands
+	cmds.Map = make(map[string]func(*state, command) error)
+	cmds.register("login", handlerLogin)
+
+	if len(os.Args) < 2 {
+		log.Fatalf("usage: %s <command> <arguments>", os.Args[0])
+	}
+
+	cmd := command{
+		Name: os.Args[1],
+		Args: os.Args[2:],
+	}
+
+	err = cmds.run(cfgState, cmd)
 	if err != nil {
-		log.Fatalf("Error setting username: %v", err)
+		log.Fatalf("invalid command: %v", err)
 	}
-
-	updatedCfg, err := config.Read()
-	if err != nil {
-		log.Fatalf("Error handling the updated config file: %v", err)
-	}
-
-	fmt.Printf("Database URL: %s\n", updatedCfg.DbUrl)
-	fmt.Printf("Current Username: %s\n", updatedCfg.CurrentUsername)
 }
