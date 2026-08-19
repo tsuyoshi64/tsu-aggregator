@@ -1,10 +1,13 @@
 package main
 
 import (
+	"database/sql"
 	"log"
 	"os"
 
+	_ "github.com/lib/pq"
 	"github.com/tsuyoshi64/tsu-aggregator/internal/config"
+	"github.com/tsuyoshi64/tsu-aggregator/internal/database"
 )
 
 func main() {
@@ -13,10 +16,20 @@ func main() {
 		log.Fatalf("error handling initial config: %v", err)
 	}
 
-	cfgState := &state{cfg: &cfg}
+	db, err := sql.Open("postgres", cfg.DbUrl)
+	if err != nil {
+		log.Fatal("Couldn't open a connection to the database")
+	}
+	dbQueries := database.New(db)
+
+	cfgState := &state{
+		db:  dbQueries,
+		cfg: &cfg,
+	}
 
 	var cmds commands
 	cmds.Map = make(map[string]func(*state, command) error)
+	cmds.register("register", handlerRegister)
 	cmds.register("login", handlerLogin)
 
 	if len(os.Args) < 2 {
@@ -30,6 +43,6 @@ func main() {
 
 	err = cmds.run(cfgState, cmd)
 	if err != nil {
-		log.Fatalf("invalid command: %v", err)
+		log.Fatalf("error: %v", err)
 	}
 }

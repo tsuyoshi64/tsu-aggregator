@@ -4,9 +4,11 @@ import (
 	"errors"
 
 	"github.com/tsuyoshi64/tsu-aggregator/internal/config"
+	"github.com/tsuyoshi64/tsu-aggregator/internal/database"
 )
 
 type state struct {
+	db  *database.Queries
 	cfg *config.Config
 }
 
