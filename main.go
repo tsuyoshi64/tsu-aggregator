@@ -33,6 +33,7 @@ func main() {
 	cmds.register("login", handlerLogin)
 	cmds.register("reset", handlerReset)
 	cmds.register("users", handlerGetUsers)
+	cmds.register("agg", hanlderAgg)
 
 	if len(os.Args) < 2 {
 		log.Fatalf("usage: %s <command> <arguments>", os.Args[0])
