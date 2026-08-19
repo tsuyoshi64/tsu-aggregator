@@ -31,6 +31,7 @@ func main() {
 	cmds.Map = make(map[string]func(*state, command) error)
 	cmds.register("register", handlerRegister)
 	cmds.register("login", handlerLogin)
+	cmds.register("reset", handlerReset)
 
 	if len(os.Args) < 2 {
 		log.Fatalf("usage: %s <command> <arguments>", os.Args[0])
