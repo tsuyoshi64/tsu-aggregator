@@ -1,0 +1,14 @@
+# Compiled binaries
+gator
+/bin/
+
+# Environment/config files with secrets
+.env
+
+# OS/editor cruft
+.DS_Store
+*.swp
+
+# Go build artifacts
+*.test
+*.out
