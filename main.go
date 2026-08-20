@@ -38,6 +38,7 @@ func main() {
 
 	cmds.register("addfeed", middlewareLoggedIn(handlerAddfeed))
 	cmds.register("follow", middlewareLoggedIn(handlerFollow))
+	cmds.register("unfollow", middlewareLoggedIn(handlerUnfollow))
 	cmds.register("following", middlewareLoggedIn(handlerFollowing))
 
 	if len(os.Args) < 2 {
