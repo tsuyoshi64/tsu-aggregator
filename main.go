@@ -36,6 +36,8 @@ func main() {
 	cmds.register("agg", hanlderAgg)
 	cmds.register("addfeed", handlerAddfeed)
 	cmds.register("feeds", handlerListfeeds)
+	cmds.register("follow", handlerFollow)
+	cmds.register("following", handlerFollowing)
 
 	if len(os.Args) < 2 {
 		log.Fatalf("usage: %s <command> <arguments>", os.Args[0])
