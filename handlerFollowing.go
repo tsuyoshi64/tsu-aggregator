@@ -3,17 +3,11 @@ package main
 import (
 	"context"
 	"fmt"
+
+	"github.com/tsuyoshi64/tsu-aggregator/internal/database"
 )
 
-func handlerFollowing(s *state, cmd command) error {
-	user, err := s.db.GetUser(
-		context.Background(),
-		s.cfg.CurrentUsername,
-	)
-	if err != nil {
-		return fmt.Errorf("must be logged in to viww followed feeds: %w", err)
-	}
-
+func handlerFollowing(s *state, cmd command, user database.User) error {
 	follows, err := s.db.GetFeedFollowsForUser(
 		context.Background(),
 		user.ID,

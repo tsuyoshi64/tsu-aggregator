@@ -9,14 +9,9 @@ import (
 	"github.com/tsuyoshi64/tsu-aggregator/internal/database"
 )
 
-func handlerAddfeed(s *state, cmd command) error {
+func handlerAddfeed(s *state, cmd command, user database.User) error {
 	feedName := cmd.Args[0]
 	feedURL := cmd.Args[1]
-
-	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUsername)
-	if err != nil {
-		return fmt.Errorf("must be logged in with a valid user to add feed: %w", err)
-	}
 
 	feed, err := s.db.CreateFeed(
 		context.Background(),
